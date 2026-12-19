@@ -41,6 +41,7 @@ async function submit(value: RacerProfile) {
           v-if="profile"
           :initial="profile"
           lock-identity
+          :lock-personal="!auth.isAdmin"
           submit-label="Spremi promjene"
           :loading="saving"
           @submit="submit"

@@ -25,6 +25,8 @@ const props = defineProps<{
   requireTerms?: boolean
   /** Existing profile: name and club are admin-managed. */
   lockIdentity?: boolean
+  /** Existing profile, non-admin: gender and date of birth are admin-managed. */
+  lockPersonal?: boolean
 }>()
 const emit = defineEmits<{ submit: [profile: RacerProfile] }>()
 
@@ -116,7 +118,7 @@ async function submit() {
         <NInput v-model:value="form.phoneNumber" placeholder="npr. 091 234 5678" :input-props="{ type: 'tel', autocomplete: 'tel' }" />
       </NFormItemGi>
       <NFormItemGi label="Spol" path="gender">
-        <NRadioGroup v-model:value="form.gender">
+        <NRadioGroup v-model:value="form.gender" :disabled="lockPersonal">
           <NSpace>
             <NRadio :value="1">Ženski</NRadio>
             <NRadio :value="2">Muški</NRadio>
@@ -130,13 +132,13 @@ async function submit() {
 
     <NGrid :cols="3" :x-gap="12">
       <NFormItemGi label="Dan rođenja" path="dayOfBirth">
-        <NInputNumber v-model:value="form.dayOfBirth" :min="1" :max="31" :precision="0" :show-button="false" style="width: 100%" />
+        <NInputNumber v-model:value="form.dayOfBirth" :disabled="lockPersonal" :min="1" :max="31" :precision="0" :show-button="false" style="width: 100%" />
       </NFormItemGi>
       <NFormItemGi label="Mjesec" path="monthOfBirth">
-        <NSelect v-model:value="form.monthOfBirth" :options="monthOptions" />
+        <NSelect v-model:value="form.monthOfBirth" :options="monthOptions" :disabled="lockPersonal" />
       </NFormItemGi>
       <NFormItemGi label="Godina" path="yearOfBirth">
-        <NInputNumber v-model:value="form.yearOfBirth" :min="1900" :max="new Date().getFullYear()" :precision="0" :show-button="false" style="width: 100%" />
+        <NInputNumber v-model:value="form.yearOfBirth" :disabled="lockPersonal" :min="1900" :max="new Date().getFullYear()" :precision="0" :show-button="false" style="width: 100%" />
       </NFormItemGi>
     </NGrid>
 

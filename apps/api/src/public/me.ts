@@ -49,7 +49,7 @@ export const meRoutes: FastifyPluginAsync = async (app) => {
 
     const racer = await prisma.racer.update({
       where: { id },
-      data: toProfileUpdateData(request.body),
+      data: toProfileUpdateData(request.body, { admin: request.session!.admin }),
       select: profileSelect,
     })
     return toProfile(racer)

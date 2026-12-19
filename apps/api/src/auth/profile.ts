@@ -83,9 +83,15 @@ export async function toRacerData(profile: RacerProfile) {
   }
 }
 
-/** Profile edits cannot change name or club; those stay as the admin-managed identity. */
-export function toProfileUpdateData(profile: RacerProfile) {
-  return contactAndDetails(profile)
+/**
+ * Profile edits cannot change name or club; those stay as the admin-managed identity.
+ * Gender and date of birth are admin-managed too: only admins can change them here.
+ */
+export function toProfileUpdateData(profile: RacerProfile, { admin }: { admin: boolean }) {
+  const data = contactAndDetails(profile)
+  if (admin) return data
+  const { gender, dayOfBirth, monthOfBirth, yearOfBirth, ...rest } = data
+  return rest
 }
 
 export function toProfile(racer: {
