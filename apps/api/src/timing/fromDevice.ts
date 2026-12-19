@@ -204,6 +204,6 @@ export const deviceRoutes: FastifyPluginAsync = async (app) => {
     return reply.send({ status: 200, message: `Authorization passed - '${race?.name ?? ''}'` })
   }
 
-  app.route({ method: ['GET', 'POST'], url: '/from_device', handler: fromDevice })
+  app.route({ method: ['GET', 'POST'], url: '/from_device.json', handler: fromDevice })
   app.route({ method: ['GET', 'POST'], url: '/check_token', handler: checkToken })
 }
