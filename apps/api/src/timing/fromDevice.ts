@@ -205,5 +205,5 @@ export const deviceRoutes: FastifyPluginAsync = async (app) => {
   }
 
   app.route({ method: ['GET', 'POST'], url: '/from_device.json', handler: fromDevice })
-  app.route({ method: ['GET', 'POST'], url: '/check_token', handler: checkToken })
+  app.route({ method: ['GET', 'POST'], url: '/check_token.json', handler: checkToken })
 }
